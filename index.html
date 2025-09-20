@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disney Live TV</title>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/1200px-Disney%2B_logo.svg.png" alt="Disney Logo" class="main-logo">
+                    <h1>Disney Live TV</h1>
+                </div>
+            </div>
+            <div class="current-time" id="currentTime">--:--</div>
+        </header>
+
+        <main class="main-content">
+            <div class="player-container">
+                <div class="video-container">
+                    <div class="video-js-container">
+                        <div class="video-js-container" id="videoContainer">
+                            <video id="videoPlayer" class="video-js vjs-default-skin vjs-big-play-centered" preload="auto" width="800" height="450">
+                                <p class="vjs-no-js">
+                                    Для просмотра видео включите JavaScript или обновите браузер, поддерживающий
+                                    <a href="https://videojs.com/html5-video-support/" target="_blank">HTML5 видео</a>
+                                </p>
+                            </video>
+                            <div class="disney-watermark top-left">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+" class="watermark-logo">
+                            </div>
+                            <!-- Custom Video Controls -->
+                            <div class="custom-controls-container">
+                                <div class="custom-controls">
+                                    <button id="playPauseBtn" class="control-btn" title="Play/Pause">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button id="rewindBtn" class="control-btn" title="Rewind 10s">
+                                        <i class="fas fa-backward"></i> 10s
+                                    </button>
+                                    <button id="forwardBtn" class="control-btn" title="Forward 10s">
+                                        <i class="fas fa-forward"></i> 10s
+                                    </button>
+                                    <div class="time-display">
+                                        <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                                    </div>
+                                    <button id="fullscreenBtn" class="control-btn fullscreen-btn" title="Fullscreen">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="now-playing" id="nowPlaying">
+                        <h3>Сейчас в эфире:</h3>
+                        <p id="currentShow">Загрузка расписания...</p>
+                    </div>
+            </div>
+
+            <div class="schedule">
+                <div class="schedule-header">
+                    <h2>Программа передач</h2>
+                    <div class="schedule-controls">
+                        <button id="importSchedule" class="btn">Загрузить расписание</button>
+                        <input type="file" id="scheduleFile" accept=".txt" style="display: none;">
+                        <button id="sampleSchedule" class="btn btn-secondary">Пример расписания</button>
+                    </div>
+                </div>
+                <div class="schedule-list" id="scheduleList">
+                    <div class="schedule-loading">Расписание не загружено. Нажмите кнопку "Загрузить расписание" для загрузки файла расписания.</div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Абдулхамид смог вернуть Disney с того света</p>
+        </footer>
+    </div>
+
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <!-- Main application script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
